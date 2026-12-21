@@ -11,8 +11,8 @@ A fast, zero-dependency Python command-line tool to store, search, and manage re
 ## Installation
 Clone the repository and navigate into the project folder:
 
-    git clone https://github.com
-    cd dev-snippet-cli
+    git clone https://github.com/Sasuke107267/dev-snippet-cli.git
+
 
 ## Usage
 - **Add a snippet:** `python app.py add git-undo "git reset --soft HEAD~1"`
