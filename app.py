@@ -14,7 +14,7 @@ def save_snippets(snippets):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python app.py [add|get|list] [name] [code]")
+        print("Usage: python app.py [add|get|search|delete|list] [args]")
         return
 
     command = sys.argv[1]
@@ -28,7 +28,24 @@ def main():
     elif command == "get" and len(sys.argv) == 3:
         name = sys.argv[2]
         print(snippets.get(name, f"Snippet '{name}' not found."))
+    elif command == "search" and len(sys.argv) == 3:
+        query = sys.argv[2].lower()
+        matches = {k: v for k, v in snippets.items() if query in k.lower() or query in v.lower()}
+        if not matches:
+            print(f"No snippets matching '{query}'.")
+        for name, code in matches.items():
+            print(f"- {name}: {code}")
+    elif command == "delete" and len(sys.argv) == 3:
+        name = sys.argv[2]
+        if name in snippets:
+            del snippets[name]
+            save_snippets(snippets)
+            print(f"Deleted snippet: '{name}'")
+        else:
+            print(f"Snippet '{name}' not found.")
     elif command == "list":
+        if not snippets:
+            print("No snippets saved yet.")
         for name in snippets:
             print(f"- {name}")
     else:
